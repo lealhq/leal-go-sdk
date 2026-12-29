@@ -334,6 +334,14 @@ func TestSettersCreateCardsRequestCard(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetPassLanguage", func(t *testing.T) {
+		obj := &CreateCardsRequestCard{}
+		var fernTestValuePassLanguage *CreateCardsRequestCardPassLanguage
+		obj.SetPassLanguage(fernTestValuePassLanguage)
+		assert.Equal(t, fernTestValuePassLanguage, obj.PassLanguage)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetQrStyle", func(t *testing.T) {
 		obj := &CreateCardsRequestCard{}
 		var fernTestValueQrStyle *CreateCardsRequestCardQrStyle
@@ -742,6 +750,39 @@ func TestGettersCreateCardsRequestCard(t *testing.T) {
 			}
 		}()
 		_ = obj.GetName() // Should return zero value
+	})
+
+	t.Run("GetPassLanguage", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateCardsRequestCard{}
+		var expected *CreateCardsRequestCardPassLanguage
+		obj.PassLanguage = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPassLanguage(), "getter should return the property value")
+	})
+
+	t.Run("GetPassLanguage_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateCardsRequestCard{}
+		obj.PassLanguage = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPassLanguage(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPassLanguage_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateCardsRequestCard
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPassLanguage() // Should return zero value
 	})
 
 	t.Run("GetQrStyle", func(t *testing.T) {
@@ -1521,6 +1562,37 @@ func TestSettersMarkExplicitCreateCardsRequestCard(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetPassLanguage_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateCardsRequestCard{}
+		var fernTestValuePassLanguage *CreateCardsRequestCardPassLanguage
+
+		// Act
+		obj.SetPassLanguage(fernTestValuePassLanguage)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetQrStyle_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -2101,6 +2173,14 @@ func TestSettersCreateCardsResponse(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetPassLanguage", func(t *testing.T) {
+		obj := &CreateCardsResponse{}
+		var fernTestValuePassLanguage string
+		obj.SetPassLanguage(fernTestValuePassLanguage)
+		assert.Equal(t, fernTestValuePassLanguage, obj.PassLanguage)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetQrStyle", func(t *testing.T) {
 		obj := &CreateCardsResponse{}
 		var fernTestValueQrStyle string
@@ -2590,6 +2670,29 @@ func TestGettersCreateCardsResponse(t *testing.T) {
 			}
 		}()
 		_ = obj.GetName() // Should return zero value
+	})
+
+	t.Run("GetPassLanguage", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateCardsResponse{}
+		var expected string
+		obj.PassLanguage = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPassLanguage(), "getter should return the property value")
+	})
+
+	t.Run("GetPassLanguage_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateCardsResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPassLanguage() // Should return zero value
 	})
 
 	t.Run("GetQrStyle", func(t *testing.T) {
@@ -3397,6 +3500,37 @@ func TestSettersMarkExplicitCreateCardsResponse(t *testing.T) {
 
 		// Act
 		obj.SetName(fernTestValueName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPassLanguage_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateCardsResponse{}
+		var fernTestValuePassLanguage string
+
+		// Act
+		obj.SetPassLanguage(fernTestValuePassLanguage)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -4267,6 +4401,14 @@ func TestSettersGetCardsResponse(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetPassLanguage", func(t *testing.T) {
+		obj := &GetCardsResponse{}
+		var fernTestValuePassLanguage string
+		obj.SetPassLanguage(fernTestValuePassLanguage)
+		assert.Equal(t, fernTestValuePassLanguage, obj.PassLanguage)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetQrStyle", func(t *testing.T) {
 		obj := &GetCardsResponse{}
 		var fernTestValueQrStyle string
@@ -4756,6 +4898,29 @@ func TestGettersGetCardsResponse(t *testing.T) {
 			}
 		}()
 		_ = obj.GetName() // Should return zero value
+	})
+
+	t.Run("GetPassLanguage", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetCardsResponse{}
+		var expected string
+		obj.PassLanguage = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPassLanguage(), "getter should return the property value")
+	})
+
+	t.Run("GetPassLanguage_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetCardsResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPassLanguage() // Should return zero value
 	})
 
 	t.Run("GetQrStyle", func(t *testing.T) {
@@ -5563,6 +5728,37 @@ func TestSettersMarkExplicitGetCardsResponse(t *testing.T) {
 
 		// Act
 		obj.SetName(fernTestValueName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPassLanguage_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetCardsResponse{}
+		var fernTestValuePassLanguage string
+
+		// Act
+		obj.SetPassLanguage(fernTestValuePassLanguage)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -6433,6 +6629,14 @@ func TestSettersListCardsResponseItem(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetPassLanguage", func(t *testing.T) {
+		obj := &ListCardsResponseItem{}
+		var fernTestValuePassLanguage string
+		obj.SetPassLanguage(fernTestValuePassLanguage)
+		assert.Equal(t, fernTestValuePassLanguage, obj.PassLanguage)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetQrStyle", func(t *testing.T) {
 		obj := &ListCardsResponseItem{}
 		var fernTestValueQrStyle string
@@ -6922,6 +7126,29 @@ func TestGettersListCardsResponseItem(t *testing.T) {
 			}
 		}()
 		_ = obj.GetName() // Should return zero value
+	})
+
+	t.Run("GetPassLanguage", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListCardsResponseItem{}
+		var expected string
+		obj.PassLanguage = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPassLanguage(), "getter should return the property value")
+	})
+
+	t.Run("GetPassLanguage_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *ListCardsResponseItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPassLanguage() // Should return zero value
 	})
 
 	t.Run("GetQrStyle", func(t *testing.T) {
@@ -7752,6 +7979,37 @@ func TestSettersMarkExplicitListCardsResponseItem(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetPassLanguage_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &ListCardsResponseItem{}
+		var fernTestValuePassLanguage string
+
+		// Act
+		obj.SetPassLanguage(fernTestValuePassLanguage)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetQrStyle_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -8559,6 +8817,14 @@ func TestSettersUpdateCardsRequestCard(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetPassLanguage", func(t *testing.T) {
+		obj := &UpdateCardsRequestCard{}
+		var fernTestValuePassLanguage *UpdateCardsRequestCardPassLanguage
+		obj.SetPassLanguage(fernTestValuePassLanguage)
+		assert.Equal(t, fernTestValuePassLanguage, obj.PassLanguage)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetQrStyle", func(t *testing.T) {
 		obj := &UpdateCardsRequestCard{}
 		var fernTestValueQrStyle *UpdateCardsRequestCardQrStyle
@@ -8977,6 +9243,39 @@ func TestGettersUpdateCardsRequestCard(t *testing.T) {
 			}
 		}()
 		_ = obj.GetName() // Should return zero value
+	})
+
+	t.Run("GetPassLanguage", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateCardsRequestCard{}
+		var expected *UpdateCardsRequestCardPassLanguage
+		obj.PassLanguage = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPassLanguage(), "getter should return the property value")
+	})
+
+	t.Run("GetPassLanguage_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateCardsRequestCard{}
+		obj.PassLanguage = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPassLanguage(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPassLanguage_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateCardsRequestCard
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPassLanguage() // Should return zero value
 	})
 
 	t.Run("GetQrStyle", func(t *testing.T) {
@@ -9756,6 +10055,37 @@ func TestSettersMarkExplicitUpdateCardsRequestCard(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetPassLanguage_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateCardsRequestCard{}
+		var fernTestValuePassLanguage *UpdateCardsRequestCardPassLanguage
+
+		// Act
+		obj.SetPassLanguage(fernTestValuePassLanguage)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetQrStyle_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -10336,6 +10666,14 @@ func TestSettersUpdateCardsResponse(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetPassLanguage", func(t *testing.T) {
+		obj := &UpdateCardsResponse{}
+		var fernTestValuePassLanguage string
+		obj.SetPassLanguage(fernTestValuePassLanguage)
+		assert.Equal(t, fernTestValuePassLanguage, obj.PassLanguage)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetQrStyle", func(t *testing.T) {
 		obj := &UpdateCardsResponse{}
 		var fernTestValueQrStyle string
@@ -10825,6 +11163,29 @@ func TestGettersUpdateCardsResponse(t *testing.T) {
 			}
 		}()
 		_ = obj.GetName() // Should return zero value
+	})
+
+	t.Run("GetPassLanguage", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateCardsResponse{}
+		var expected string
+		obj.PassLanguage = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPassLanguage(), "getter should return the property value")
+	})
+
+	t.Run("GetPassLanguage_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateCardsResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPassLanguage() // Should return zero value
 	})
 
 	t.Run("GetQrStyle", func(t *testing.T) {
@@ -11632,6 +11993,37 @@ func TestSettersMarkExplicitUpdateCardsResponse(t *testing.T) {
 
 		// Act
 		obj.SetName(fernTestValueName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPassLanguage_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateCardsResponse{}
+		var fernTestValuePassLanguage string
+
+		// Act
+		obj.SetPassLanguage(fernTestValuePassLanguage)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -13060,6 +13452,70 @@ func TestEnumCreateCardsRequestCardGoogleLogoStyle(t *testing.T) {
 	})
 }
 
+func TestEnumCreateCardsRequestCardPassLanguage(t *testing.T) {
+	t.Run("NewFromString_en", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateCardsRequestCardPassLanguageFromString("en")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateCardsRequestCardPassLanguage("en"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_de", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateCardsRequestCardPassLanguageFromString("de")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateCardsRequestCardPassLanguage("de"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_es", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateCardsRequestCardPassLanguageFromString("es")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateCardsRequestCardPassLanguage("es"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_fr", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateCardsRequestCardPassLanguageFromString("fr")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateCardsRequestCardPassLanguage("fr"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_it", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateCardsRequestCardPassLanguageFromString("it")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateCardsRequestCardPassLanguage("it"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ja", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateCardsRequestCardPassLanguageFromString("ja")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateCardsRequestCardPassLanguage("ja"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_pt", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewCreateCardsRequestCardPassLanguageFromString("pt")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, CreateCardsRequestCardPassLanguage("pt"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewCreateCardsRequestCardPassLanguageFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewCreateCardsRequestCardPassLanguageFromString("en")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
 func TestEnumCreateCardsRequestCardQrStyle(t *testing.T) {
 	t.Run("NewFromString_link", func(t *testing.T) {
 		t.Parallel()
@@ -13140,6 +13596,70 @@ func TestEnumUpdateCardsRequestCardGoogleLogoStyle(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewUpdateCardsRequestCardGoogleLogoStyleFromString("round")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumUpdateCardsRequestCardPassLanguage(t *testing.T) {
+	t.Run("NewFromString_en", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateCardsRequestCardPassLanguageFromString("en")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateCardsRequestCardPassLanguage("en"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_de", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateCardsRequestCardPassLanguageFromString("de")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateCardsRequestCardPassLanguage("de"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_es", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateCardsRequestCardPassLanguageFromString("es")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateCardsRequestCardPassLanguage("es"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_fr", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateCardsRequestCardPassLanguageFromString("fr")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateCardsRequestCardPassLanguage("fr"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_it", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateCardsRequestCardPassLanguageFromString("it")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateCardsRequestCardPassLanguage("it"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_ja", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateCardsRequestCardPassLanguageFromString("ja")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateCardsRequestCardPassLanguage("ja"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_pt", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewUpdateCardsRequestCardPassLanguageFromString("pt")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, UpdateCardsRequestCardPassLanguage("pt"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewUpdateCardsRequestCardPassLanguageFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewUpdateCardsRequestCardPassLanguageFromString("en")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)

@@ -147,21 +147,22 @@ var (
 	createCardsRequestCardFieldHeaderText              = big.NewInt(1 << 6)
 	createCardsRequestCardFieldInitialStamps           = big.NewInt(1 << 7)
 	createCardsRequestCardFieldName                    = big.NewInt(1 << 8)
-	createCardsRequestCardFieldQrStyle                 = big.NewInt(1 << 9)
-	createCardsRequestCardFieldRefereeStamps           = big.NewInt(1 << 10)
-	createCardsRequestCardFieldReferralsEnabled        = big.NewInt(1 << 11)
-	createCardsRequestCardFieldReferrerStamps          = big.NewInt(1 << 12)
-	createCardsRequestCardFieldShowMemberField         = big.NewInt(1 << 13)
-	createCardsRequestCardFieldShowStampsToRewardField = big.NewInt(1 << 14)
-	createCardsRequestCardFieldStampBackgroundColor    = big.NewInt(1 << 15)
-	createCardsRequestCardFieldStampColor              = big.NewInt(1 << 16)
-	createCardsRequestCardFieldStampIcon               = big.NewInt(1 << 17)
-	createCardsRequestCardFieldStampsRequired          = big.NewInt(1 << 18)
-	createCardsRequestCardFieldStripColor              = big.NewInt(1 << 19)
-	createCardsRequestCardFieldStripOpacity            = big.NewInt(1 << 20)
-	createCardsRequestCardFieldStripPreset             = big.NewInt(1 << 21)
-	createCardsRequestCardFieldStripType               = big.NewInt(1 << 22)
-	createCardsRequestCardFieldTextColor               = big.NewInt(1 << 23)
+	createCardsRequestCardFieldPassLanguage            = big.NewInt(1 << 9)
+	createCardsRequestCardFieldQrStyle                 = big.NewInt(1 << 10)
+	createCardsRequestCardFieldRefereeStamps           = big.NewInt(1 << 11)
+	createCardsRequestCardFieldReferralsEnabled        = big.NewInt(1 << 12)
+	createCardsRequestCardFieldReferrerStamps          = big.NewInt(1 << 13)
+	createCardsRequestCardFieldShowMemberField         = big.NewInt(1 << 14)
+	createCardsRequestCardFieldShowStampsToRewardField = big.NewInt(1 << 15)
+	createCardsRequestCardFieldStampBackgroundColor    = big.NewInt(1 << 16)
+	createCardsRequestCardFieldStampColor              = big.NewInt(1 << 17)
+	createCardsRequestCardFieldStampIcon               = big.NewInt(1 << 18)
+	createCardsRequestCardFieldStampsRequired          = big.NewInt(1 << 19)
+	createCardsRequestCardFieldStripColor              = big.NewInt(1 << 20)
+	createCardsRequestCardFieldStripOpacity            = big.NewInt(1 << 21)
+	createCardsRequestCardFieldStripPreset             = big.NewInt(1 << 22)
+	createCardsRequestCardFieldStripType               = big.NewInt(1 << 23)
+	createCardsRequestCardFieldTextColor               = big.NewInt(1 << 24)
 )
 
 type CreateCardsRequestCard struct {
@@ -183,6 +184,8 @@ type CreateCardsRequestCard struct {
 	InitialStamps *int `json:"initial_stamps,omitempty" url:"initial_stamps,omitempty"`
 	// Card name (e.g. 'Coffee Loyalty Card')
 	Name string `json:"name" url:"name"`
+	// Language of the wording Leal puts on wallet passes. Send null for the default, English. Changing it refreshes installed passes without notifying customers
+	PassLanguage *CreateCardsRequestCardPassLanguage `json:"pass_language,omitempty" url:"pass_language,omitempty"`
 	// What the wallet pass QR holds. Defaults to 'link' for new cards
 	QrStyle *CreateCardsRequestCardQrStyle `json:"qr_style,omitempty" url:"qr_style,omitempty"`
 	// Stamps the invited friend gets on their first stamped visit (>= 0 and < stamps_required, default 1)
@@ -282,6 +285,13 @@ func (c *CreateCardsRequestCard) GetName() string {
 		return ""
 	}
 	return c.Name
+}
+
+func (c *CreateCardsRequestCard) GetPassLanguage() *CreateCardsRequestCardPassLanguage {
+	if c == nil {
+		return nil
+	}
+	return c.PassLanguage
 }
 
 func (c *CreateCardsRequestCard) GetQrStyle() *CreateCardsRequestCardQrStyle {
@@ -464,6 +474,13 @@ func (c *CreateCardsRequestCard) SetInitialStamps(initialStamps *int) {
 func (c *CreateCardsRequestCard) SetName(name string) {
 	c.Name = name
 	c.require(createCardsRequestCardFieldName)
+}
+
+// SetPassLanguage sets the PassLanguage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateCardsRequestCard) SetPassLanguage(passLanguage *CreateCardsRequestCardPassLanguage) {
+	c.PassLanguage = passLanguage
+	c.require(createCardsRequestCardFieldPassLanguage)
 }
 
 // SetQrStyle sets the QrStyle field and marks it as non-optional;
@@ -659,6 +676,44 @@ func (c CreateCardsRequestCardGoogleLogoStyle) Ptr() *CreateCardsRequestCardGoog
 	return &c
 }
 
+// Language of the wording Leal puts on wallet passes. Send null for the default, English. Changing it refreshes installed passes without notifying customers
+type CreateCardsRequestCardPassLanguage string
+
+const (
+	CreateCardsRequestCardPassLanguageEn CreateCardsRequestCardPassLanguage = "en"
+	CreateCardsRequestCardPassLanguageDe CreateCardsRequestCardPassLanguage = "de"
+	CreateCardsRequestCardPassLanguageEs CreateCardsRequestCardPassLanguage = "es"
+	CreateCardsRequestCardPassLanguageFr CreateCardsRequestCardPassLanguage = "fr"
+	CreateCardsRequestCardPassLanguageIt CreateCardsRequestCardPassLanguage = "it"
+	CreateCardsRequestCardPassLanguageJa CreateCardsRequestCardPassLanguage = "ja"
+	CreateCardsRequestCardPassLanguagePt CreateCardsRequestCardPassLanguage = "pt"
+)
+
+func NewCreateCardsRequestCardPassLanguageFromString(s string) (CreateCardsRequestCardPassLanguage, error) {
+	switch s {
+	case "en":
+		return CreateCardsRequestCardPassLanguageEn, nil
+	case "de":
+		return CreateCardsRequestCardPassLanguageDe, nil
+	case "es":
+		return CreateCardsRequestCardPassLanguageEs, nil
+	case "fr":
+		return CreateCardsRequestCardPassLanguageFr, nil
+	case "it":
+		return CreateCardsRequestCardPassLanguageIt, nil
+	case "ja":
+		return CreateCardsRequestCardPassLanguageJa, nil
+	case "pt":
+		return CreateCardsRequestCardPassLanguagePt, nil
+	}
+	var t CreateCardsRequestCardPassLanguage
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (c CreateCardsRequestCardPassLanguage) Ptr() *CreateCardsRequestCardPassLanguage {
+	return &c
+}
+
 // What the wallet pass QR holds. Defaults to 'link' for new cards
 type CreateCardsRequestCardQrStyle string
 
@@ -697,23 +752,24 @@ var (
 	createCardsResponseFieldID                      = big.NewInt(1 << 11)
 	createCardsResponseFieldInitialStamps           = big.NewInt(1 << 12)
 	createCardsResponseFieldName                    = big.NewInt(1 << 13)
-	createCardsResponseFieldQrStyle                 = big.NewInt(1 << 14)
-	createCardsResponseFieldRefereeStamps           = big.NewInt(1 << 15)
-	createCardsResponseFieldReferralsEnabled        = big.NewInt(1 << 16)
-	createCardsResponseFieldReferrerStamps          = big.NewInt(1 << 17)
-	createCardsResponseFieldRewardsCount            = big.NewInt(1 << 18)
-	createCardsResponseFieldShowMemberField         = big.NewInt(1 << 19)
-	createCardsResponseFieldShowStampsToRewardField = big.NewInt(1 << 20)
-	createCardsResponseFieldStampBackgroundColor    = big.NewInt(1 << 21)
-	createCardsResponseFieldStampColor              = big.NewInt(1 << 22)
-	createCardsResponseFieldStampIcon               = big.NewInt(1 << 23)
-	createCardsResponseFieldStampsRequired          = big.NewInt(1 << 24)
-	createCardsResponseFieldStripColor              = big.NewInt(1 << 25)
-	createCardsResponseFieldStripOpacity            = big.NewInt(1 << 26)
-	createCardsResponseFieldStripPreset             = big.NewInt(1 << 27)
-	createCardsResponseFieldStripType               = big.NewInt(1 << 28)
-	createCardsResponseFieldTextColor               = big.NewInt(1 << 29)
-	createCardsResponseFieldUpdatedAt               = big.NewInt(1 << 30)
+	createCardsResponseFieldPassLanguage            = big.NewInt(1 << 14)
+	createCardsResponseFieldQrStyle                 = big.NewInt(1 << 15)
+	createCardsResponseFieldRefereeStamps           = big.NewInt(1 << 16)
+	createCardsResponseFieldReferralsEnabled        = big.NewInt(1 << 17)
+	createCardsResponseFieldReferrerStamps          = big.NewInt(1 << 18)
+	createCardsResponseFieldRewardsCount            = big.NewInt(1 << 19)
+	createCardsResponseFieldShowMemberField         = big.NewInt(1 << 20)
+	createCardsResponseFieldShowStampsToRewardField = big.NewInt(1 << 21)
+	createCardsResponseFieldStampBackgroundColor    = big.NewInt(1 << 22)
+	createCardsResponseFieldStampColor              = big.NewInt(1 << 23)
+	createCardsResponseFieldStampIcon               = big.NewInt(1 << 24)
+	createCardsResponseFieldStampsRequired          = big.NewInt(1 << 25)
+	createCardsResponseFieldStripColor              = big.NewInt(1 << 26)
+	createCardsResponseFieldStripOpacity            = big.NewInt(1 << 27)
+	createCardsResponseFieldStripPreset             = big.NewInt(1 << 28)
+	createCardsResponseFieldStripType               = big.NewInt(1 << 29)
+	createCardsResponseFieldTextColor               = big.NewInt(1 << 30)
+	createCardsResponseFieldUpdatedAt               = big.NewInt(1 << 31)
 )
 
 type CreateCardsResponse struct {
@@ -744,6 +800,8 @@ type CreateCardsResponse struct {
 	InitialStamps int `json:"initial_stamps" url:"initial_stamps"`
 	// Card name (e.g. 'Coffee Loyalty Card')
 	Name string `json:"name" url:"name"`
+	// Language of the wording Leal puts on wallet passes ('Stamps', 'Next reward' and so on): 'en', 'de', 'es', 'fr', 'it', 'ja' or 'pt'. Null means English. Text you supply (header, fields, rewards) is never translated
+	PassLanguage string `json:"pass_language" url:"pass_language"`
 	// What the wallet pass QR holds: 'link' (the customer's invite link with the card code after the #, readable by the Leal scanner and by `search`) or 'code' (the bare card code). Cards created before referrals use 'code'
 	QrStyle string `json:"qr_style" url:"qr_style"`
 	// Stamps the invited friend gets when the referral pays out
@@ -882,6 +940,13 @@ func (c *CreateCardsResponse) GetName() string {
 		return ""
 	}
 	return c.Name
+}
+
+func (c *CreateCardsResponse) GetPassLanguage() string {
+	if c == nil {
+		return ""
+	}
+	return c.PassLanguage
 }
 
 func (c *CreateCardsResponse) GetQrStyle() string {
@@ -1113,6 +1178,13 @@ func (c *CreateCardsResponse) SetInitialStamps(initialStamps int) {
 func (c *CreateCardsResponse) SetName(name string) {
 	c.Name = name
 	c.require(createCardsResponseFieldName)
+}
+
+// SetPassLanguage sets the PassLanguage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateCardsResponse) SetPassLanguage(passLanguage string) {
+	c.PassLanguage = passLanguage
+	c.require(createCardsResponseFieldPassLanguage)
 }
 
 // SetQrStyle sets the QrStyle field and marks it as non-optional;
@@ -1410,23 +1482,24 @@ var (
 	getCardsResponseFieldID                      = big.NewInt(1 << 11)
 	getCardsResponseFieldInitialStamps           = big.NewInt(1 << 12)
 	getCardsResponseFieldName                    = big.NewInt(1 << 13)
-	getCardsResponseFieldQrStyle                 = big.NewInt(1 << 14)
-	getCardsResponseFieldRefereeStamps           = big.NewInt(1 << 15)
-	getCardsResponseFieldReferralsEnabled        = big.NewInt(1 << 16)
-	getCardsResponseFieldReferrerStamps          = big.NewInt(1 << 17)
-	getCardsResponseFieldRewardsCount            = big.NewInt(1 << 18)
-	getCardsResponseFieldShowMemberField         = big.NewInt(1 << 19)
-	getCardsResponseFieldShowStampsToRewardField = big.NewInt(1 << 20)
-	getCardsResponseFieldStampBackgroundColor    = big.NewInt(1 << 21)
-	getCardsResponseFieldStampColor              = big.NewInt(1 << 22)
-	getCardsResponseFieldStampIcon               = big.NewInt(1 << 23)
-	getCardsResponseFieldStampsRequired          = big.NewInt(1 << 24)
-	getCardsResponseFieldStripColor              = big.NewInt(1 << 25)
-	getCardsResponseFieldStripOpacity            = big.NewInt(1 << 26)
-	getCardsResponseFieldStripPreset             = big.NewInt(1 << 27)
-	getCardsResponseFieldStripType               = big.NewInt(1 << 28)
-	getCardsResponseFieldTextColor               = big.NewInt(1 << 29)
-	getCardsResponseFieldUpdatedAt               = big.NewInt(1 << 30)
+	getCardsResponseFieldPassLanguage            = big.NewInt(1 << 14)
+	getCardsResponseFieldQrStyle                 = big.NewInt(1 << 15)
+	getCardsResponseFieldRefereeStamps           = big.NewInt(1 << 16)
+	getCardsResponseFieldReferralsEnabled        = big.NewInt(1 << 17)
+	getCardsResponseFieldReferrerStamps          = big.NewInt(1 << 18)
+	getCardsResponseFieldRewardsCount            = big.NewInt(1 << 19)
+	getCardsResponseFieldShowMemberField         = big.NewInt(1 << 20)
+	getCardsResponseFieldShowStampsToRewardField = big.NewInt(1 << 21)
+	getCardsResponseFieldStampBackgroundColor    = big.NewInt(1 << 22)
+	getCardsResponseFieldStampColor              = big.NewInt(1 << 23)
+	getCardsResponseFieldStampIcon               = big.NewInt(1 << 24)
+	getCardsResponseFieldStampsRequired          = big.NewInt(1 << 25)
+	getCardsResponseFieldStripColor              = big.NewInt(1 << 26)
+	getCardsResponseFieldStripOpacity            = big.NewInt(1 << 27)
+	getCardsResponseFieldStripPreset             = big.NewInt(1 << 28)
+	getCardsResponseFieldStripType               = big.NewInt(1 << 29)
+	getCardsResponseFieldTextColor               = big.NewInt(1 << 30)
+	getCardsResponseFieldUpdatedAt               = big.NewInt(1 << 31)
 )
 
 type GetCardsResponse struct {
@@ -1457,6 +1530,8 @@ type GetCardsResponse struct {
 	InitialStamps int `json:"initial_stamps" url:"initial_stamps"`
 	// Card name (e.g. 'Coffee Loyalty Card')
 	Name string `json:"name" url:"name"`
+	// Language of the wording Leal puts on wallet passes ('Stamps', 'Next reward' and so on): 'en', 'de', 'es', 'fr', 'it', 'ja' or 'pt'. Null means English. Text you supply (header, fields, rewards) is never translated
+	PassLanguage string `json:"pass_language" url:"pass_language"`
 	// What the wallet pass QR holds: 'link' (the customer's invite link with the card code after the #, readable by the Leal scanner and by `search`) or 'code' (the bare card code). Cards created before referrals use 'code'
 	QrStyle string `json:"qr_style" url:"qr_style"`
 	// Stamps the invited friend gets when the referral pays out
@@ -1595,6 +1670,13 @@ func (g *GetCardsResponse) GetName() string {
 		return ""
 	}
 	return g.Name
+}
+
+func (g *GetCardsResponse) GetPassLanguage() string {
+	if g == nil {
+		return ""
+	}
+	return g.PassLanguage
 }
 
 func (g *GetCardsResponse) GetQrStyle() string {
@@ -1826,6 +1908,13 @@ func (g *GetCardsResponse) SetInitialStamps(initialStamps int) {
 func (g *GetCardsResponse) SetName(name string) {
 	g.Name = name
 	g.require(getCardsResponseFieldName)
+}
+
+// SetPassLanguage sets the PassLanguage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetCardsResponse) SetPassLanguage(passLanguage string) {
+	g.PassLanguage = passLanguage
+	g.require(getCardsResponseFieldPassLanguage)
 }
 
 // SetQrStyle sets the QrStyle field and marks it as non-optional;
@@ -2123,23 +2212,24 @@ var (
 	listCardsResponseItemFieldID                      = big.NewInt(1 << 11)
 	listCardsResponseItemFieldInitialStamps           = big.NewInt(1 << 12)
 	listCardsResponseItemFieldName                    = big.NewInt(1 << 13)
-	listCardsResponseItemFieldQrStyle                 = big.NewInt(1 << 14)
-	listCardsResponseItemFieldRefereeStamps           = big.NewInt(1 << 15)
-	listCardsResponseItemFieldReferralsEnabled        = big.NewInt(1 << 16)
-	listCardsResponseItemFieldReferrerStamps          = big.NewInt(1 << 17)
-	listCardsResponseItemFieldRewardsCount            = big.NewInt(1 << 18)
-	listCardsResponseItemFieldShowMemberField         = big.NewInt(1 << 19)
-	listCardsResponseItemFieldShowStampsToRewardField = big.NewInt(1 << 20)
-	listCardsResponseItemFieldStampBackgroundColor    = big.NewInt(1 << 21)
-	listCardsResponseItemFieldStampColor              = big.NewInt(1 << 22)
-	listCardsResponseItemFieldStampIcon               = big.NewInt(1 << 23)
-	listCardsResponseItemFieldStampsRequired          = big.NewInt(1 << 24)
-	listCardsResponseItemFieldStripColor              = big.NewInt(1 << 25)
-	listCardsResponseItemFieldStripOpacity            = big.NewInt(1 << 26)
-	listCardsResponseItemFieldStripPreset             = big.NewInt(1 << 27)
-	listCardsResponseItemFieldStripType               = big.NewInt(1 << 28)
-	listCardsResponseItemFieldTextColor               = big.NewInt(1 << 29)
-	listCardsResponseItemFieldUpdatedAt               = big.NewInt(1 << 30)
+	listCardsResponseItemFieldPassLanguage            = big.NewInt(1 << 14)
+	listCardsResponseItemFieldQrStyle                 = big.NewInt(1 << 15)
+	listCardsResponseItemFieldRefereeStamps           = big.NewInt(1 << 16)
+	listCardsResponseItemFieldReferralsEnabled        = big.NewInt(1 << 17)
+	listCardsResponseItemFieldReferrerStamps          = big.NewInt(1 << 18)
+	listCardsResponseItemFieldRewardsCount            = big.NewInt(1 << 19)
+	listCardsResponseItemFieldShowMemberField         = big.NewInt(1 << 20)
+	listCardsResponseItemFieldShowStampsToRewardField = big.NewInt(1 << 21)
+	listCardsResponseItemFieldStampBackgroundColor    = big.NewInt(1 << 22)
+	listCardsResponseItemFieldStampColor              = big.NewInt(1 << 23)
+	listCardsResponseItemFieldStampIcon               = big.NewInt(1 << 24)
+	listCardsResponseItemFieldStampsRequired          = big.NewInt(1 << 25)
+	listCardsResponseItemFieldStripColor              = big.NewInt(1 << 26)
+	listCardsResponseItemFieldStripOpacity            = big.NewInt(1 << 27)
+	listCardsResponseItemFieldStripPreset             = big.NewInt(1 << 28)
+	listCardsResponseItemFieldStripType               = big.NewInt(1 << 29)
+	listCardsResponseItemFieldTextColor               = big.NewInt(1 << 30)
+	listCardsResponseItemFieldUpdatedAt               = big.NewInt(1 << 31)
 )
 
 type ListCardsResponseItem struct {
@@ -2170,6 +2260,8 @@ type ListCardsResponseItem struct {
 	InitialStamps int `json:"initial_stamps" url:"initial_stamps"`
 	// Card name (e.g. 'Coffee Loyalty Card')
 	Name string `json:"name" url:"name"`
+	// Language of the wording Leal puts on wallet passes ('Stamps', 'Next reward' and so on): 'en', 'de', 'es', 'fr', 'it', 'ja' or 'pt'. Null means English. Text you supply (header, fields, rewards) is never translated
+	PassLanguage string `json:"pass_language" url:"pass_language"`
 	// What the wallet pass QR holds: 'link' (the customer's invite link with the card code after the #, readable by the Leal scanner and by `search`) or 'code' (the bare card code). Cards created before referrals use 'code'
 	QrStyle string `json:"qr_style" url:"qr_style"`
 	// Stamps the invited friend gets when the referral pays out
@@ -2308,6 +2400,13 @@ func (l *ListCardsResponseItem) GetName() string {
 		return ""
 	}
 	return l.Name
+}
+
+func (l *ListCardsResponseItem) GetPassLanguage() string {
+	if l == nil {
+		return ""
+	}
+	return l.PassLanguage
 }
 
 func (l *ListCardsResponseItem) GetQrStyle() string {
@@ -2539,6 +2638,13 @@ func (l *ListCardsResponseItem) SetInitialStamps(initialStamps int) {
 func (l *ListCardsResponseItem) SetName(name string) {
 	l.Name = name
 	l.require(listCardsResponseItemFieldName)
+}
+
+// SetPassLanguage sets the PassLanguage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (l *ListCardsResponseItem) SetPassLanguage(passLanguage string) {
+	l.PassLanguage = passLanguage
+	l.require(listCardsResponseItemFieldPassLanguage)
 }
 
 // SetQrStyle sets the QrStyle field and marks it as non-optional;
@@ -2831,21 +2937,22 @@ var (
 	updateCardsRequestCardFieldHeaderText              = big.NewInt(1 << 6)
 	updateCardsRequestCardFieldInitialStamps           = big.NewInt(1 << 7)
 	updateCardsRequestCardFieldName                    = big.NewInt(1 << 8)
-	updateCardsRequestCardFieldQrStyle                 = big.NewInt(1 << 9)
-	updateCardsRequestCardFieldRefereeStamps           = big.NewInt(1 << 10)
-	updateCardsRequestCardFieldReferralsEnabled        = big.NewInt(1 << 11)
-	updateCardsRequestCardFieldReferrerStamps          = big.NewInt(1 << 12)
-	updateCardsRequestCardFieldShowMemberField         = big.NewInt(1 << 13)
-	updateCardsRequestCardFieldShowStampsToRewardField = big.NewInt(1 << 14)
-	updateCardsRequestCardFieldStampBackgroundColor    = big.NewInt(1 << 15)
-	updateCardsRequestCardFieldStampColor              = big.NewInt(1 << 16)
-	updateCardsRequestCardFieldStampIcon               = big.NewInt(1 << 17)
-	updateCardsRequestCardFieldStampsRequired          = big.NewInt(1 << 18)
-	updateCardsRequestCardFieldStripColor              = big.NewInt(1 << 19)
-	updateCardsRequestCardFieldStripOpacity            = big.NewInt(1 << 20)
-	updateCardsRequestCardFieldStripPreset             = big.NewInt(1 << 21)
-	updateCardsRequestCardFieldStripType               = big.NewInt(1 << 22)
-	updateCardsRequestCardFieldTextColor               = big.NewInt(1 << 23)
+	updateCardsRequestCardFieldPassLanguage            = big.NewInt(1 << 9)
+	updateCardsRequestCardFieldQrStyle                 = big.NewInt(1 << 10)
+	updateCardsRequestCardFieldRefereeStamps           = big.NewInt(1 << 11)
+	updateCardsRequestCardFieldReferralsEnabled        = big.NewInt(1 << 12)
+	updateCardsRequestCardFieldReferrerStamps          = big.NewInt(1 << 13)
+	updateCardsRequestCardFieldShowMemberField         = big.NewInt(1 << 14)
+	updateCardsRequestCardFieldShowStampsToRewardField = big.NewInt(1 << 15)
+	updateCardsRequestCardFieldStampBackgroundColor    = big.NewInt(1 << 16)
+	updateCardsRequestCardFieldStampColor              = big.NewInt(1 << 17)
+	updateCardsRequestCardFieldStampIcon               = big.NewInt(1 << 18)
+	updateCardsRequestCardFieldStampsRequired          = big.NewInt(1 << 19)
+	updateCardsRequestCardFieldStripColor              = big.NewInt(1 << 20)
+	updateCardsRequestCardFieldStripOpacity            = big.NewInt(1 << 21)
+	updateCardsRequestCardFieldStripPreset             = big.NewInt(1 << 22)
+	updateCardsRequestCardFieldStripType               = big.NewInt(1 << 23)
+	updateCardsRequestCardFieldTextColor               = big.NewInt(1 << 24)
 )
 
 type UpdateCardsRequestCard struct {
@@ -2867,6 +2974,8 @@ type UpdateCardsRequestCard struct {
 	InitialStamps *int `json:"initial_stamps,omitempty" url:"initial_stamps,omitempty"`
 	// Card name
 	Name *string `json:"name,omitempty" url:"name,omitempty"`
+	// Language of the wording Leal puts on wallet passes. Send null for the default, English. Changing it refreshes installed passes without notifying customers
+	PassLanguage *UpdateCardsRequestCardPassLanguage `json:"pass_language,omitempty" url:"pass_language,omitempty"`
 	// What the wallet pass QR holds. Changing it refreshes installed passes; passes still showing the old QR keep scanning
 	QrStyle *UpdateCardsRequestCardQrStyle `json:"qr_style,omitempty" url:"qr_style,omitempty"`
 	// Stamps the invited friend gets (>= 0 and < stamps_required)
@@ -2966,6 +3075,13 @@ func (u *UpdateCardsRequestCard) GetName() *string {
 		return nil
 	}
 	return u.Name
+}
+
+func (u *UpdateCardsRequestCard) GetPassLanguage() *UpdateCardsRequestCardPassLanguage {
+	if u == nil {
+		return nil
+	}
+	return u.PassLanguage
 }
 
 func (u *UpdateCardsRequestCard) GetQrStyle() *UpdateCardsRequestCardQrStyle {
@@ -3148,6 +3264,13 @@ func (u *UpdateCardsRequestCard) SetInitialStamps(initialStamps *int) {
 func (u *UpdateCardsRequestCard) SetName(name *string) {
 	u.Name = name
 	u.require(updateCardsRequestCardFieldName)
+}
+
+// SetPassLanguage sets the PassLanguage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateCardsRequestCard) SetPassLanguage(passLanguage *UpdateCardsRequestCardPassLanguage) {
+	u.PassLanguage = passLanguage
+	u.require(updateCardsRequestCardFieldPassLanguage)
 }
 
 // SetQrStyle sets the QrStyle field and marks it as non-optional;
@@ -3343,6 +3466,44 @@ func (u UpdateCardsRequestCardGoogleLogoStyle) Ptr() *UpdateCardsRequestCardGoog
 	return &u
 }
 
+// Language of the wording Leal puts on wallet passes. Send null for the default, English. Changing it refreshes installed passes without notifying customers
+type UpdateCardsRequestCardPassLanguage string
+
+const (
+	UpdateCardsRequestCardPassLanguageEn UpdateCardsRequestCardPassLanguage = "en"
+	UpdateCardsRequestCardPassLanguageDe UpdateCardsRequestCardPassLanguage = "de"
+	UpdateCardsRequestCardPassLanguageEs UpdateCardsRequestCardPassLanguage = "es"
+	UpdateCardsRequestCardPassLanguageFr UpdateCardsRequestCardPassLanguage = "fr"
+	UpdateCardsRequestCardPassLanguageIt UpdateCardsRequestCardPassLanguage = "it"
+	UpdateCardsRequestCardPassLanguageJa UpdateCardsRequestCardPassLanguage = "ja"
+	UpdateCardsRequestCardPassLanguagePt UpdateCardsRequestCardPassLanguage = "pt"
+)
+
+func NewUpdateCardsRequestCardPassLanguageFromString(s string) (UpdateCardsRequestCardPassLanguage, error) {
+	switch s {
+	case "en":
+		return UpdateCardsRequestCardPassLanguageEn, nil
+	case "de":
+		return UpdateCardsRequestCardPassLanguageDe, nil
+	case "es":
+		return UpdateCardsRequestCardPassLanguageEs, nil
+	case "fr":
+		return UpdateCardsRequestCardPassLanguageFr, nil
+	case "it":
+		return UpdateCardsRequestCardPassLanguageIt, nil
+	case "ja":
+		return UpdateCardsRequestCardPassLanguageJa, nil
+	case "pt":
+		return UpdateCardsRequestCardPassLanguagePt, nil
+	}
+	var t UpdateCardsRequestCardPassLanguage
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (u UpdateCardsRequestCardPassLanguage) Ptr() *UpdateCardsRequestCardPassLanguage {
+	return &u
+}
+
 // What the wallet pass QR holds. Changing it refreshes installed passes; passes still showing the old QR keep scanning
 type UpdateCardsRequestCardQrStyle string
 
@@ -3381,23 +3542,24 @@ var (
 	updateCardsResponseFieldID                      = big.NewInt(1 << 11)
 	updateCardsResponseFieldInitialStamps           = big.NewInt(1 << 12)
 	updateCardsResponseFieldName                    = big.NewInt(1 << 13)
-	updateCardsResponseFieldQrStyle                 = big.NewInt(1 << 14)
-	updateCardsResponseFieldRefereeStamps           = big.NewInt(1 << 15)
-	updateCardsResponseFieldReferralsEnabled        = big.NewInt(1 << 16)
-	updateCardsResponseFieldReferrerStamps          = big.NewInt(1 << 17)
-	updateCardsResponseFieldRewardsCount            = big.NewInt(1 << 18)
-	updateCardsResponseFieldShowMemberField         = big.NewInt(1 << 19)
-	updateCardsResponseFieldShowStampsToRewardField = big.NewInt(1 << 20)
-	updateCardsResponseFieldStampBackgroundColor    = big.NewInt(1 << 21)
-	updateCardsResponseFieldStampColor              = big.NewInt(1 << 22)
-	updateCardsResponseFieldStampIcon               = big.NewInt(1 << 23)
-	updateCardsResponseFieldStampsRequired          = big.NewInt(1 << 24)
-	updateCardsResponseFieldStripColor              = big.NewInt(1 << 25)
-	updateCardsResponseFieldStripOpacity            = big.NewInt(1 << 26)
-	updateCardsResponseFieldStripPreset             = big.NewInt(1 << 27)
-	updateCardsResponseFieldStripType               = big.NewInt(1 << 28)
-	updateCardsResponseFieldTextColor               = big.NewInt(1 << 29)
-	updateCardsResponseFieldUpdatedAt               = big.NewInt(1 << 30)
+	updateCardsResponseFieldPassLanguage            = big.NewInt(1 << 14)
+	updateCardsResponseFieldQrStyle                 = big.NewInt(1 << 15)
+	updateCardsResponseFieldRefereeStamps           = big.NewInt(1 << 16)
+	updateCardsResponseFieldReferralsEnabled        = big.NewInt(1 << 17)
+	updateCardsResponseFieldReferrerStamps          = big.NewInt(1 << 18)
+	updateCardsResponseFieldRewardsCount            = big.NewInt(1 << 19)
+	updateCardsResponseFieldShowMemberField         = big.NewInt(1 << 20)
+	updateCardsResponseFieldShowStampsToRewardField = big.NewInt(1 << 21)
+	updateCardsResponseFieldStampBackgroundColor    = big.NewInt(1 << 22)
+	updateCardsResponseFieldStampColor              = big.NewInt(1 << 23)
+	updateCardsResponseFieldStampIcon               = big.NewInt(1 << 24)
+	updateCardsResponseFieldStampsRequired          = big.NewInt(1 << 25)
+	updateCardsResponseFieldStripColor              = big.NewInt(1 << 26)
+	updateCardsResponseFieldStripOpacity            = big.NewInt(1 << 27)
+	updateCardsResponseFieldStripPreset             = big.NewInt(1 << 28)
+	updateCardsResponseFieldStripType               = big.NewInt(1 << 29)
+	updateCardsResponseFieldTextColor               = big.NewInt(1 << 30)
+	updateCardsResponseFieldUpdatedAt               = big.NewInt(1 << 31)
 )
 
 type UpdateCardsResponse struct {
@@ -3428,6 +3590,8 @@ type UpdateCardsResponse struct {
 	InitialStamps int `json:"initial_stamps" url:"initial_stamps"`
 	// Card name (e.g. 'Coffee Loyalty Card')
 	Name string `json:"name" url:"name"`
+	// Language of the wording Leal puts on wallet passes ('Stamps', 'Next reward' and so on): 'en', 'de', 'es', 'fr', 'it', 'ja' or 'pt'. Null means English. Text you supply (header, fields, rewards) is never translated
+	PassLanguage string `json:"pass_language" url:"pass_language"`
 	// What the wallet pass QR holds: 'link' (the customer's invite link with the card code after the #, readable by the Leal scanner and by `search`) or 'code' (the bare card code). Cards created before referrals use 'code'
 	QrStyle string `json:"qr_style" url:"qr_style"`
 	// Stamps the invited friend gets when the referral pays out
@@ -3566,6 +3730,13 @@ func (u *UpdateCardsResponse) GetName() string {
 		return ""
 	}
 	return u.Name
+}
+
+func (u *UpdateCardsResponse) GetPassLanguage() string {
+	if u == nil {
+		return ""
+	}
+	return u.PassLanguage
 }
 
 func (u *UpdateCardsResponse) GetQrStyle() string {
@@ -3797,6 +3968,13 @@ func (u *UpdateCardsResponse) SetInitialStamps(initialStamps int) {
 func (u *UpdateCardsResponse) SetName(name string) {
 	u.Name = name
 	u.require(updateCardsResponseFieldName)
+}
+
+// SetPassLanguage sets the PassLanguage field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateCardsResponse) SetPassLanguage(passLanguage string) {
+	u.PassLanguage = passLanguage
+	u.require(updateCardsResponseFieldPassLanguage)
 }
 
 // SetQrStyle sets the QrStyle field and marks it as non-optional;
