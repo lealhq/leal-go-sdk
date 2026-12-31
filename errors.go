@@ -103,7 +103,7 @@ func (u *UnauthorizedError) Unwrap() error {
 	return u.APIError
 }
 
-// Validation failed – check the `errors` object for details
+// Validation failed – check the `errors` object for details. `code` is `plan_limit` when the store's plan doesn't include any more
 type UnprocessableEntityError struct {
 	*core.APIError
 	Body *Error

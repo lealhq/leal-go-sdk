@@ -309,7 +309,7 @@
       },
       "response": {
         "status": 201,
-        "body": "{\n  \"account_id\": 1,\n  \"birthday\": \"birthday\",\n  \"created_at\": \"created_at\",\n  \"customer_cards\": [\n    \"customer_cards\"\n  ],\n  \"email\": \"email\",\n  \"external_references\": [\n    \"external_references\"\n  ],\n  \"first_name\": \"first_name\",\n  \"id\": 1,\n  \"last_name\": \"last_name\",\n  \"metadata\": {\n    \"key\": \"value\"\n  },\n  \"phone\": \"phone\",\n  \"stamp_count\": 1,\n  \"updated_at\": \"updated_at\"\n}",
+        "body": "{\n  \"account_id\": 1,\n  \"birthday\": \"birthday\",\n  \"created_at\": \"created_at\",\n  \"customer_cards\": [\n    \"customer_cards\"\n  ],\n  \"email\": \"email\",\n  \"external_references\": [\n    \"external_references\"\n  ],\n  \"first_name\": \"first_name\",\n  \"id\": 1,\n  \"last_name\": \"last_name\",\n  \"locked\": true,\n  \"metadata\": {\n    \"key\": \"value\"\n  },\n  \"phone\": \"phone\",\n  \"stamp_count\": 1,\n  \"updated_at\": \"updated_at\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -348,7 +348,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"account_id\": 1,\n  \"birthday\": \"birthday\",\n  \"created_at\": \"created_at\",\n  \"customer_cards\": [\n    \"customer_cards\"\n  ],\n  \"email\": \"email\",\n  \"external_references\": [\n    \"external_references\"\n  ],\n  \"first_name\": \"first_name\",\n  \"id\": 1,\n  \"last_name\": \"last_name\",\n  \"metadata\": {\n    \"key\": \"value\"\n  },\n  \"phone\": \"phone\",\n  \"stamp_count\": 1,\n  \"updated_at\": \"updated_at\"\n}",
+        "body": "{\n  \"account_id\": 1,\n  \"birthday\": \"birthday\",\n  \"created_at\": \"created_at\",\n  \"customer_cards\": [\n    \"customer_cards\"\n  ],\n  \"email\": \"email\",\n  \"external_references\": [\n    \"external_references\"\n  ],\n  \"first_name\": \"first_name\",\n  \"id\": 1,\n  \"last_name\": \"last_name\",\n  \"locked\": true,\n  \"metadata\": {\n    \"key\": \"value\"\n  },\n  \"phone\": \"phone\",\n  \"stamp_count\": 1,\n  \"updated_at\": \"updated_at\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }
@@ -387,7 +387,7 @@
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"account_id\": 1,\n  \"birthday\": \"birthday\",\n  \"created_at\": \"created_at\",\n  \"customer_cards\": [\n    \"customer_cards\"\n  ],\n  \"email\": \"email\",\n  \"external_references\": [\n    \"external_references\"\n  ],\n  \"first_name\": \"first_name\",\n  \"id\": 1,\n  \"last_name\": \"last_name\",\n  \"metadata\": {\n    \"key\": \"value\"\n  },\n  \"phone\": \"phone\",\n  \"stamp_count\": 1,\n  \"updated_at\": \"updated_at\"\n}",
+        "body": "{\n  \"account_id\": 1,\n  \"birthday\": \"birthday\",\n  \"created_at\": \"created_at\",\n  \"customer_cards\": [\n    \"customer_cards\"\n  ],\n  \"email\": \"email\",\n  \"external_references\": [\n    \"external_references\"\n  ],\n  \"first_name\": \"first_name\",\n  \"id\": 1,\n  \"last_name\": \"last_name\",\n  \"locked\": true,\n  \"metadata\": {\n    \"key\": \"value\"\n  },\n  \"phone\": \"phone\",\n  \"stamp_count\": 1,\n  \"updated_at\": \"updated_at\"\n}",
         "headers": {
           "Content-Type": "application/json"
         }

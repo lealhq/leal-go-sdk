@@ -1110,6 +1110,14 @@ func TestSettersCreateCustomersResponse(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetLocked", func(t *testing.T) {
+		obj := &CreateCustomersResponse{}
+		var fernTestValueLocked bool
+		obj.SetLocked(fernTestValueLocked)
+		assert.Equal(t, fernTestValueLocked, obj.Locked)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetMetadata", func(t *testing.T) {
 		obj := &CreateCustomersResponse{}
 		var fernTestValueMetadata map[string]any
@@ -1370,6 +1378,29 @@ func TestGettersCreateCustomersResponse(t *testing.T) {
 			}
 		}()
 		_ = obj.GetLastName() // Should return zero value
+	})
+
+	t.Run("GetLocked", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateCustomersResponse{}
+		var expected bool
+		obj.Locked = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetLocked(), "getter should return the property value")
+	})
+
+	t.Run("GetLocked_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *CreateCustomersResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetLocked() // Should return zero value
 	})
 
 	t.Run("GetMetadata", func(t *testing.T) {
@@ -1756,6 +1787,37 @@ func TestSettersMarkExplicitCreateCustomersResponse(t *testing.T) {
 		// It verifies that setting a field via setter allows successful JSON round-trip
 	})
 
+	t.Run("SetLocked_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &CreateCustomersResponse{}
+		var fernTestValueLocked bool
+
+		// Act
+		obj.SetLocked(fernTestValueLocked)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
 	t.Run("SetMetadata_MarksExplicit", func(t *testing.T) {
 		t.Parallel()
 		// Arrange
@@ -1952,6 +2014,14 @@ func TestSettersGetCustomersResponse(t *testing.T) {
 		var fernTestValueLastName string
 		obj.SetLastName(fernTestValueLastName)
 		assert.Equal(t, fernTestValueLastName, obj.LastName)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetLocked", func(t *testing.T) {
+		obj := &GetCustomersResponse{}
+		var fernTestValueLocked bool
+		obj.SetLocked(fernTestValueLocked)
+		assert.Equal(t, fernTestValueLocked, obj.Locked)
 		assert.NotNil(t, obj.explicitFields)
 	})
 
@@ -2215,6 +2285,29 @@ func TestGettersGetCustomersResponse(t *testing.T) {
 			}
 		}()
 		_ = obj.GetLastName() // Should return zero value
+	})
+
+	t.Run("GetLocked", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetCustomersResponse{}
+		var expected bool
+		obj.Locked = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetLocked(), "getter should return the property value")
+	})
+
+	t.Run("GetLocked_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *GetCustomersResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetLocked() // Should return zero value
 	})
 
 	t.Run("GetMetadata", func(t *testing.T) {
@@ -2578,6 +2671,37 @@ func TestSettersMarkExplicitGetCustomersResponse(t *testing.T) {
 
 		// Act
 		obj.SetLastName(fernTestValueLastName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetLocked_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &GetCustomersResponse{}
+		var fernTestValueLocked bool
+
+		// Act
+		obj.SetLocked(fernTestValueLocked)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -3723,6 +3847,14 @@ func TestSettersUpdateCustomersResponse(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetLocked", func(t *testing.T) {
+		obj := &UpdateCustomersResponse{}
+		var fernTestValueLocked bool
+		obj.SetLocked(fernTestValueLocked)
+		assert.Equal(t, fernTestValueLocked, obj.Locked)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 	t.Run("SetMetadata", func(t *testing.T) {
 		obj := &UpdateCustomersResponse{}
 		var fernTestValueMetadata map[string]any
@@ -3983,6 +4115,29 @@ func TestGettersUpdateCustomersResponse(t *testing.T) {
 			}
 		}()
 		_ = obj.GetLastName() // Should return zero value
+	})
+
+	t.Run("GetLocked", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateCustomersResponse{}
+		var expected bool
+		obj.Locked = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetLocked(), "getter should return the property value")
+	})
+
+	t.Run("GetLocked_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *UpdateCustomersResponse
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetLocked() // Should return zero value
 	})
 
 	t.Run("GetMetadata", func(t *testing.T) {
@@ -4346,6 +4501,37 @@ func TestSettersMarkExplicitUpdateCustomersResponse(t *testing.T) {
 
 		// Act
 		obj.SetLastName(fernTestValueLastName)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetLocked_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &UpdateCustomersResponse{}
+		var fernTestValueLocked bool
+
+		// Act
+		obj.SetLocked(fernTestValueLocked)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)

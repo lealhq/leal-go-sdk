@@ -404,10 +404,11 @@ var (
 	createCustomersResponseFieldFirstName          = big.NewInt(1 << 6)
 	createCustomersResponseFieldID                 = big.NewInt(1 << 7)
 	createCustomersResponseFieldLastName           = big.NewInt(1 << 8)
-	createCustomersResponseFieldMetadata           = big.NewInt(1 << 9)
-	createCustomersResponseFieldPhone              = big.NewInt(1 << 10)
-	createCustomersResponseFieldStampCount         = big.NewInt(1 << 11)
-	createCustomersResponseFieldUpdatedAt          = big.NewInt(1 << 12)
+	createCustomersResponseFieldLocked             = big.NewInt(1 << 9)
+	createCustomersResponseFieldMetadata           = big.NewInt(1 << 10)
+	createCustomersResponseFieldPhone              = big.NewInt(1 << 11)
+	createCustomersResponseFieldStampCount         = big.NewInt(1 << 12)
+	createCustomersResponseFieldUpdatedAt          = big.NewInt(1 << 13)
 )
 
 type CreateCustomersResponse struct {
@@ -429,6 +430,8 @@ type CreateCustomersResponse struct {
 	ID int `json:"id" url:"id"`
 	// Last name
 	LastName string `json:"last_name" url:"last_name"`
+	// True when this customer joined after the store's Free plan was full. Only the first name is returned until the store upgrades; stamping and redeeming work as normal
+	Locked bool `json:"locked" url:"locked"`
 	// Free form per customer data
 	Metadata map[string]any `json:"metadata" url:"metadata"`
 	// Phone number, unique per store
@@ -506,6 +509,13 @@ func (c *CreateCustomersResponse) GetLastName() string {
 		return ""
 	}
 	return c.LastName
+}
+
+func (c *CreateCustomersResponse) GetLocked() bool {
+	if c == nil {
+		return false
+	}
+	return c.Locked
 }
 
 func (c *CreateCustomersResponse) GetMetadata() map[string]any {
@@ -613,6 +623,13 @@ func (c *CreateCustomersResponse) SetLastName(lastName string) {
 	c.require(createCustomersResponseFieldLastName)
 }
 
+// SetLocked sets the Locked field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (c *CreateCustomersResponse) SetLocked(locked bool) {
+	c.Locked = locked
+	c.require(createCustomersResponseFieldLocked)
+}
+
 // SetMetadata sets the Metadata field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (c *CreateCustomersResponse) SetMetadata(metadata map[string]any) {
@@ -693,10 +710,11 @@ var (
 	getCustomersResponseFieldFirstName          = big.NewInt(1 << 6)
 	getCustomersResponseFieldID                 = big.NewInt(1 << 7)
 	getCustomersResponseFieldLastName           = big.NewInt(1 << 8)
-	getCustomersResponseFieldMetadata           = big.NewInt(1 << 9)
-	getCustomersResponseFieldPhone              = big.NewInt(1 << 10)
-	getCustomersResponseFieldStampCount         = big.NewInt(1 << 11)
-	getCustomersResponseFieldUpdatedAt          = big.NewInt(1 << 12)
+	getCustomersResponseFieldLocked             = big.NewInt(1 << 9)
+	getCustomersResponseFieldMetadata           = big.NewInt(1 << 10)
+	getCustomersResponseFieldPhone              = big.NewInt(1 << 11)
+	getCustomersResponseFieldStampCount         = big.NewInt(1 << 12)
+	getCustomersResponseFieldUpdatedAt          = big.NewInt(1 << 13)
 )
 
 type GetCustomersResponse struct {
@@ -718,6 +736,8 @@ type GetCustomersResponse struct {
 	ID int `json:"id" url:"id"`
 	// Last name
 	LastName string `json:"last_name" url:"last_name"`
+	// True when this customer joined after the store's Free plan was full. Only the first name is returned until the store upgrades; stamping and redeeming work as normal
+	Locked bool `json:"locked" url:"locked"`
 	// Free form per customer data
 	Metadata map[string]any `json:"metadata" url:"metadata"`
 	// Phone number, unique per store
@@ -795,6 +815,13 @@ func (g *GetCustomersResponse) GetLastName() string {
 		return ""
 	}
 	return g.LastName
+}
+
+func (g *GetCustomersResponse) GetLocked() bool {
+	if g == nil {
+		return false
+	}
+	return g.Locked
 }
 
 func (g *GetCustomersResponse) GetMetadata() map[string]any {
@@ -900,6 +927,13 @@ func (g *GetCustomersResponse) SetID(id int) {
 func (g *GetCustomersResponse) SetLastName(lastName string) {
 	g.LastName = lastName
 	g.require(getCustomersResponseFieldLastName)
+}
+
+// SetLocked sets the Locked field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (g *GetCustomersResponse) SetLocked(locked bool) {
+	g.Locked = locked
+	g.require(getCustomersResponseFieldLocked)
 }
 
 // SetMetadata sets the Metadata field and marks it as non-optional;
@@ -1406,10 +1440,11 @@ var (
 	updateCustomersResponseFieldFirstName          = big.NewInt(1 << 6)
 	updateCustomersResponseFieldID                 = big.NewInt(1 << 7)
 	updateCustomersResponseFieldLastName           = big.NewInt(1 << 8)
-	updateCustomersResponseFieldMetadata           = big.NewInt(1 << 9)
-	updateCustomersResponseFieldPhone              = big.NewInt(1 << 10)
-	updateCustomersResponseFieldStampCount         = big.NewInt(1 << 11)
-	updateCustomersResponseFieldUpdatedAt          = big.NewInt(1 << 12)
+	updateCustomersResponseFieldLocked             = big.NewInt(1 << 9)
+	updateCustomersResponseFieldMetadata           = big.NewInt(1 << 10)
+	updateCustomersResponseFieldPhone              = big.NewInt(1 << 11)
+	updateCustomersResponseFieldStampCount         = big.NewInt(1 << 12)
+	updateCustomersResponseFieldUpdatedAt          = big.NewInt(1 << 13)
 )
 
 type UpdateCustomersResponse struct {
@@ -1431,6 +1466,8 @@ type UpdateCustomersResponse struct {
 	ID int `json:"id" url:"id"`
 	// Last name
 	LastName string `json:"last_name" url:"last_name"`
+	// True when this customer joined after the store's Free plan was full. Only the first name is returned until the store upgrades; stamping and redeeming work as normal
+	Locked bool `json:"locked" url:"locked"`
 	// Free form per customer data
 	Metadata map[string]any `json:"metadata" url:"metadata"`
 	// Phone number, unique per store
@@ -1508,6 +1545,13 @@ func (u *UpdateCustomersResponse) GetLastName() string {
 		return ""
 	}
 	return u.LastName
+}
+
+func (u *UpdateCustomersResponse) GetLocked() bool {
+	if u == nil {
+		return false
+	}
+	return u.Locked
 }
 
 func (u *UpdateCustomersResponse) GetMetadata() map[string]any {
@@ -1613,6 +1657,13 @@ func (u *UpdateCustomersResponse) SetID(id int) {
 func (u *UpdateCustomersResponse) SetLastName(lastName string) {
 	u.LastName = lastName
 	u.require(updateCustomersResponseFieldLastName)
+}
+
+// SetLocked sets the Locked field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (u *UpdateCustomersResponse) SetLocked(locked bool) {
+	u.Locked = locked
+	u.require(updateCustomersResponseFieldLocked)
 }
 
 // SetMetadata sets the Metadata field and marks it as non-optional;
